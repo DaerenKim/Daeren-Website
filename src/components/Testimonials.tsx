@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Reveal, SectionHead } from "@/components/motion";
 import { cn } from "@/lib/utils";
+import StudentChat from "@/components/StudentChat";
 
 const testimonials = [
   {
@@ -120,6 +121,8 @@ const Testimonials = () => {
             </div>
           </div>
         </Reveal>
+
+        <StudentChat />
       </div>
     </section>
   );
