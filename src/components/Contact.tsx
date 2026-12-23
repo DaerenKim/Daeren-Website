@@ -54,7 +54,7 @@ const Contact = () => {
       <div className="shell">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground mb-8">
-            <span className="text-primary">(06)</span> — Contact
+            <span className="text-primary">(07)</span> — Contact
           </p>
         </Reveal>
 
