@@ -76,9 +76,6 @@ const Intro = ({ onDone }: { onDone: () => void }) => {
         </button>
       </div>
 
-      <p className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/45 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.15em] text-white backdrop-blur">
-        Drag to look around · click the monitor to enter
-      </p>
     </div>
   );
 };
