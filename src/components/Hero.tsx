@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { RESUME_URL, useResume } from "@/components/Resume";
 
-const RESUME_URL =
-  "https://drive.google.com/file/d/1dntqFqPre-c5AnWhsQXDb62l6vqkly60/view?usp=sharing";
 
 const roles = ["ML systems", "data pipelines", "AI agents", "OCR at scale", "insights from data"];
 
@@ -43,6 +42,7 @@ const Letters = ({ word, offset, className }: { word: string; offset: number; cl
 );
 
 const Hero = () => {
+  const openResume = useResume();
   const typed = useTypewriter(roles);
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -161,7 +161,7 @@ const Hero = () => {
               Get in touch
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
-            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="pill pill-ghost">
+            <a href={RESUME_URL} onClick={openResume} className="pill pill-ghost">
               Resume
             </a>
             <a

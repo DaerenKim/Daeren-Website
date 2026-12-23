@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "@/components/motion";
 import { cn } from "@/lib/utils";
+import { RESUME_URL, useResume } from "@/components/Resume";
 
-const RESUME_URL =
-  "https://drive.google.com/file/d/1dntqFqPre-c5AnWhsQXDb62l6vqkly60/view?usp=sharing";
 
 const navItems = [
   { label: "About", href: "#about" },
@@ -15,6 +14,7 @@ const navItems = [
 ];
 
 const Navigation = () => {
+  const openResume = useResume();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
@@ -141,8 +141,7 @@ const Navigation = () => {
 
             <a
               href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              onClick={openResume}
               className="pill pill-solid hidden sm:inline-flex group"
             >
               Resume
@@ -189,8 +188,7 @@ const Navigation = () => {
           <div className="shell pb-10">
             <a
               href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              onClick={(e) => { openResume(e); setIsOpen(false); }}
               className="pill pill-solid w-full justify-center"
             >
               View Resume <ArrowUpRight className="h-4 w-4" />

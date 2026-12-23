@@ -1,10 +1,9 @@
 import { useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, FileText, Github, Linkedin, MapPin, Phone } from "lucide-react";
 import { Reveal, SplitText } from "@/components/motion";
+import { RESUME_URL, useResume } from "@/components/Resume";
 
 const EMAIL = "daerenkim@gmail.com";
-const RESUME_URL =
-  "https://drive.google.com/file/d/1dntqFqPre-c5AnWhsQXDb62l6vqkly60/view?usp=sharing";
 
 /** Button that leans toward the cursor. */
 const Magnetic = ({ children, href }: { children: React.ReactNode; href: string }) => {
@@ -37,6 +36,7 @@ const Magnetic = ({ children, href }: { children: React.ReactNode; href: string 
 };
 
 const Contact = () => {
+  const openResume = useResume();
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -109,7 +109,7 @@ const Contact = () => {
           </Reveal>
 
           <Reveal delay={200} className="flex flex-wrap items-start gap-3 md:justify-end">
-            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="pill pill-ghost">
+            <a href={RESUME_URL} onClick={openResume} className="pill pill-ghost">
               <FileText className="h-4 w-4" /> Resume
             </a>
             <a

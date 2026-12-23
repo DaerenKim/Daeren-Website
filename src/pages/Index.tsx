@@ -7,6 +7,7 @@ import Skills from "@/components/Skills";
 import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
 import Marquee from "@/components/Marquee";
+import { ResumeProvider } from "@/components/Resume";
 
 const tickerTop = [
   "AIA Singapore",
@@ -33,6 +34,7 @@ const tickerSkills = [
 
 const Index = () => {
   return (
+    <ResumeProvider>
     <div className="min-h-screen bg-background">
       <Navigation />
       <main>
@@ -64,6 +66,7 @@ const Index = () => {
         </div>
       </footer>
     </div>
+    </ResumeProvider>
   );
 };
 
